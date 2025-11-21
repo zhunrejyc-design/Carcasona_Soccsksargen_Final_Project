@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOCCSKSARGEN • Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- SLIDESHOW (Ken Burns) -->
+  <div class="slideshow" aria-hidden="true">
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+  </div>
+
+  <div class="container">
+    <header class="header" role="banner">
+      <a class="brand" href="index.html">SOCCSKSARGEN — Region XII</a>
+      <nav class="nav" role="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="activities.html">Activities</a>
+        <a href="history.html">History</a>
+        <a href="plan-your-trip.html">Plan Your Trip</a>
+      </nav>
+    </header>
+
+    <section class="hero" role="region" aria-labelledby="welcome-title">
+      <div>
+        <h1 id="welcome-title">Discover SOCCSKSARGEN — Lakes, Falls, Beaches & Peaks</h1>
+        <p>Lake Sebu, Gumasa Beach, Asik-Asik Falls, Mount Matutum and the cultural heritage of the T'boli and other indigenous communities. Use this guide to plan a memorable 3-day visit.</p>
+      </div>
+
+      <aside class="card" aria-label="Quick facts">
+        <h3>Quick Facts</h3>
+        <p><strong>Capital city (largest):</strong> General Santos (City)</p>
+        <p><strong>Province highlights:</strong> South Cotabato, Sarangani, Cotabato</p>
+        <p class="small-muted">Prepared by: Zhun Rejy P. Carcasona</p>
+      </aside>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-bottom:12px;">Gallery preview</h2>
+      <div class="grid">
+        <div class="feature"><img src="images/lake_sebu.jpg" alt="Lake Sebu"><div style="padding:12px"><strong>Lake Sebu</strong><p class="small-muted">South Cotabato — lakes & cultural sites</p></div></div>
+        <div class="feature"><img src="images/asik_asik.jpg" alt="Asik-Asik Falls"><div style="padding:12px"><strong>Asik-Asik Falls</strong><p class="small-muted">Alamada, Cotabato — unique curtain falls</p></div></div>
+        <div class="feature"><img src="images/gumasa.jpg" alt="Gumasa Beach"><div style="padding:12px"><strong>Gumasa Beach</strong><p class="small-muted">Glan, Sarangani — white sand beach</p></div></div>
+        <div class="feature"><img src="images/matutum.jpg" alt="Mount Matutum"><div style="padding:12px"><strong>Mount Matutum</strong><p class="small-muted">Volcanic peak near General Santos</p></div></div>
+      </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      © <span id="year"></span> Zhun Rejy P. Carcasona • SOCCSKSARGEN Final Project
+    </footer>
+  </div>
+
+<script>
+  // small script: set current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* css/style.css
+   Blue Tropical Theme + Ken Burns slideshow background
+   Place images in /images:
+   - lake_sebu.jpg
+   - gumasa.jpg
+   - asik_asik.jpg
+   - matutum.jpg
+*/
+
+:root{
+  --accent: #0e8ecf;       /* ocean blue */
+  --accent-2: #2fb6e6;     /* lighter blue */
+  --card-bg: rgba(194, 212, 235, 0.85);
+  --card-glass: rgba(255,255,255,0.20);
+  --muted: #4b5563;
+  --text: #072035;
+  --maxw: 1100px;
+  --overlay-dark: rgba(3,18,38,0.45);
+}
+
+/* Reset */
+* { box-sizing: border-box; margin:0; padding:0; }
+html,body { height:100%; }
+
+/* PAGE LAYOUT */
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  min-height:100%;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* FULLSCREEN SLIDESHOW (background) */
+.slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: -999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Each slide fills viewport */
+.slideshow .slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform-origin: center;
+  animation: slideFade 28s linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Stagger slides so they cross-fade */
+.slideshow .slide:nth-child(1) { background-image: url("../images/lake_sebu.jpg"); animation-delay: 0s; }
+.slideshow .slide:nth-child(2) { background-image: url("../images/gumasa.jpg"); animation-delay: 7s; }
+.slideshow .slide:nth-child(3) { background-image: url("../images/asik_asik.jpg"); animation-delay: 14s; }
+.slideshow .slide:nth-child(4) { background-image: url("../images/matutum.jpg"); animation-delay: 21s; }
+
+/* Ken Burns + fade keyframes
+   - 28s cycle: each slide visible ~7s, overlapping fades
+   - zoom slowly (1 -> 1.12) and pan slightly by translate
+*/
+@keyframes slideFade {
+  0%   { opacity: 0; transform: scale(1) translate3d(0,0,0); }
+  4%   { opacity: 1; transform: scale(1) translate3d(0,0,0); }
+  25%  { opacity: 1; transform: scale(1.06) translate3d(-2%, -1.5%, 0); }
+  46%  { opacity: 0; transform: scale(1.12) translate3d(-4%, -3%, 0); }
+  100% { opacity: 0; transform: scale(1.12) translate3d(-4%, -3%, 0); }
+}
+
+/* overlay to keep text readable */
+.slideshow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2,20,34,0.25) 0%, rgba(2,20,34,0.55) 100%);
+  pointer-events: none;
+}
+
+/* SITE CONTAINER */
+.container {
+  max-width: var(--maxw);
+  margin: 28px auto;
+  padding: 20px;
+  position: relative;
+  z-index: 10; /* above slideshow */
+}
+
+/* Header */
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 30px rgba(3,18,38,0.25);
+  color: white;
+}
+
+.brand {
+  font-family: "Georgia", serif;
+  color: white;
+  font-size: 22px;
+  text-decoration: none;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+.nav {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: white;
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  background: rgba(255,255,255,0.06);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.nav a:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+
+/* Hero / intro */
+.hero {
+  margin-top: 18px;
+  padding: 30px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  color: white;
+  box-shadow: 0 12px 40px rgba(3,18,38,0.28);
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
+  line-height:1.05;
+}
+
+.hero p { opacity: 0.95; font-size: 16px; color: rgba(255,255,255,0.95); }
+
+/* frosted card style used across pages */
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(2,20,34,0.2);
+  color: var(--text);
+}
+
+/* Gallery grid */
+.grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+/* destination feature */
+.feature {
+  border-radius:10px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 8px 24px rgba(2,20,34,0.08);
+}
+
+.feature img { 
+  width:100%; 
+  height:190px; 
+  object-fit:cover; 
+  display:block; 
+}
+
+
+/* itinerary table */
+.table {
+  width:100%;
+  border-collapse: collapse;
+  margin-top:10px;
+}
+.table th, .table td {
+  border:1px solid rgba(2,20,34,0.06);
+  padding:10px;
+  text-align:left;
+}
+
+/* form */
+input, textarea, select {
+  width:100%; padding:10px; border-radius:8px; border:1px solid #d1d5db; margin-top:6px;
+}
+button {
+  background: var(--accent);
+  color: white;
+  padding:10px 14px;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* footer */
+.footer {
+  margin-top:26px;
+  text-align:center;
+  color: rgba(255,255,255,0.9);
+  font-size:14px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 18px; }
+  .hero h1 { font-size: 28px; }
+  .nav { gap:6px; }
+}
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+.feature {
+  background: rgba(255,255,255,0.9);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.feature:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
